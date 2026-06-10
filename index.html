@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f3446" />
+    <title>Scalar Wave Prospecting</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Scalar Wave</p>
+          <h1>Prospecting</h1>
+        </div>
+        <button class="icon-button" id="installButton" type="button" aria-label="Install app" title="Install app">
+          <span aria-hidden="true">+</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="screen is-active" id="screen-dashboard" aria-labelledby="dashboard-title">
+          <div class="hero-panel">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h2 id="dashboard-title">Move the right leads first</h2>
+            </div>
+            <div class="hero-score">
+              <span id="heroScore">0</span>
+              <small>due now</small>
+            </div>
+          </div>
+
+          <div class="metric-grid" aria-label="Pipeline summary">
+            <article class="metric-card mint">
+              <span>Total</span>
+              <strong id="metricTotal">0</strong>
+            </article>
+            <article class="metric-card blue">
+              <span>Hot / Warm</span>
+              <strong id="metricWarm">0</strong>
+            </article>
+            <article class="metric-card gold">
+              <span>Demos</span>
+              <strong id="metricDemos">0</strong>
+            </article>
+            <article class="metric-card coral">
+              <span>Wins</span>
+              <strong id="metricWins">0</strong>
+            </article>
+          </div>
+
+          <section class="panel">
+            <div class="section-head">
+              <h3>Pipeline Mix</h3>
+              <span id="pipelineCount">0 leads</span>
+            </div>
+            <div class="pipeline-bars" id="pipelineBars"></div>
+          </section>
+
+          <section class="panel">
+            <div class="section-head">
+              <h3>Next Up</h3>
+              <button class="text-button" type="button" data-tab="followups">View all</button>
+            </div>
+            <div class="lead-list compact" id="nextUpList"></div>
+          </section>
+        </section>
+
+        <section class="screen" id="screen-capture" aria-labelledby="capture-title">
+          <div class="section-head sticky-head">
+            <h2 id="capture-title">Capture Lead</h2>
+            <button class="text-button" id="clearFormButton" type="button">Clear</button>
+          </div>
+
+          <form class="lead-form" id="leadForm">
+            <input type="hidden" id="leadId" />
+            <label>
+              <span>Business</span>
+              <input id="business" autocomplete="organization" required placeholder="Wellness center, spa, clinic" />
+            </label>
+            <label>
+              <span>Contact</span>
+              <input id="contact" autocomplete="name" placeholder="Decision maker or contact" />
+            </label>
+            <div class="field-row">
+              <label>
+                <span>Phone</span>
+                <input id="phone" inputmode="tel" autocomplete="tel" placeholder="(555) 123-4567" />
+              </label>
+              <label>
+                <span>City</span>
+                <input id="city" autocomplete="address-level2" placeholder="City" />
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                <span>Priority</span>
+                <select id="priority">
+                  <option>A+ (Today)</option>
+                  <option>A (3 Days)</option>
+                  <option>B (7 Days)</option>
+                  <option>C (30 Days)</option>
+                </select>
+              </label>
+              <label>
+                <span>Status</span>
+                <select id="status">
+                  <option>New Lead</option>
+                  <option>Contacted</option>
+                  <option>Follow-Up Set</option>
+                  <option>Demo Scheduled</option>
+                  <option>Won</option>
+                  <option>Not Now</option>
+                </select>
+              </label>
+            </div>
+            <div class="field-row">
+              <label>
+                <span>Next Action</span>
+                <select id="nextAction">
+                  <option>Call Tomorrow</option>
+                  <option>Visit Tomorrow</option>
+                  <option>Send Information</option>
+                  <option>Schedule Demo</option>
+                  <option>Request Referral</option>
+                  <option>Close Sale</option>
+                  <option>No Action Needed</option>
+                </select>
+              </label>
+              <label>
+                <span>Follow-Up</span>
+                <input id="followUp" type="date" />
+              </label>
+            </div>
+            <label class="toggle-row">
+              <span>Demo requested</span>
+              <input id="demo" type="checkbox" />
+            </label>
+            <label>
+              <span>Notes</span>
+              <textarea id="notes" rows="4" placeholder="What matters, objection, next promise"></textarea>
+            </label>
+            <button class="primary-button" type="submit" id="saveButton">Save Lead</button>
+          </form>
+        </section>
+
+        <section class="screen" id="screen-leads" aria-labelledby="leads-title">
+          <div class="section-head sticky-head">
+            <h2 id="leads-title">Leads</h2>
+            <button class="text-button" id="seedButton" type="button">Sample</button>
+          </div>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="Search prospects, city, phone" />
+            <select id="filterSelect" aria-label="Filter leads">
+              <option value="all">All</option>
+              <option value="hot">Hot / Warm</option>
+              <option value="due">Due</option>
+              <option value="demo">Demos</option>
+              <option value="won">Won</option>
+            </select>
+          </div>
+          <div class="lead-list" id="leadList"></div>
+        </section>
+
+        <section class="screen" id="screen-followups" aria-labelledby="followups-title">
+          <div class="section-head sticky-head">
+            <h2 id="followups-title">Follow-Ups</h2>
+            <span id="dueBadge">0 due</span>
+          </div>
+          <div class="lead-list" id="followUpList"></div>
+        </section>
+
+        <section class="screen" id="screen-tools" aria-labelledby="tools-title">
+          <div class="section-head">
+            <h2 id="tools-title">Tools</h2>
+          </div>
+          <section class="panel">
+            <h3>Export</h3>
+            <p class="muted">Download a CSV copy of your current leads.</p>
+            <button class="secondary-button" id="exportButton" type="button">Download CSV</button>
+          </section>
+          <section class="panel danger-zone">
+            <h3>Reset</h3>
+            <p class="muted">Clear saved leads on this device.</p>
+            <button class="danger-button" id="resetButton" type="button">Clear Leads</button>
+          </section>
+        </section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="Primary">
+        <button class="nav-item is-active" type="button" data-tab="dashboard">
+          <span aria-hidden="true">⌂</span>
+          <small>Today</small>
+        </button>
+        <button class="nav-item" type="button" data-tab="capture">
+          <span aria-hidden="true">＋</span>
+          <small>Add</small>
+        </button>
+        <button class="nav-item" type="button" data-tab="leads">
+          <span aria-hidden="true">≡</span>
+          <small>Leads</small>
+        </button>
+        <button class="nav-item" type="button" data-tab="followups">
+          <span aria-hidden="true">◷</span>
+          <small>Follow</small>
+        </button>
+        <button class="nav-item" type="button" data-tab="tools">
+          <span aria-hidden="true">⋯</span>
+          <small>Tools</small>
+        </button>
+      </nav>
+    </div>
+
+    <template id="leadCardTemplate">
+      <article class="lead-card">
+        <div class="lead-main">
+          <div>
+            <strong class="lead-business"></strong>
+            <span class="lead-meta"></span>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+        <p class="lead-notes"></p>
+        <div class="lead-actions">
+          <button type="button" class="ghost-button edit-lead">Edit</button>
+          <button type="button" class="ghost-button call-lead">Call</button>
+          <button type="button" class="ghost-button win-lead">Won</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
